@@ -1,0 +1,136 @@
+{{- $c := dict
+  "tag" "Under construction"
+  "title" "Our new website" "accent" "is on its way."
+  "lead" "We’re rebuilding basilisk-systems.com. In the meantime, Basilisk Systems keeps building physical AI for autonomy across air, sea and land."
+  "status" "Status" "statusV" "Under construction"
+  "dom" "Domains" "domV" "Air · Sea · Land"
+  "hq" "Headquarters" "hqV" "Warsaw, Poland"
+  "time" "Local time"
+  "rights" "All rights reserved."
+  "desc" "Basilisk Systems — physical AI for autonomy across air, sea and land. Our new website is under construction."
+-}}
+{{- if eq .Lang "pl" -}}
+{{- $c = merge $c (dict
+  "tag" "Strona w budowie"
+  "title" "Nasza nowa strona" "accent" "jest w drodze."
+  "lead" "Przebudowujemy basilisk-systems.com. W tym czasie Basilisk Systems nadal rozwija fizyczną AI dla autonomii w powietrzu, na morzu i na lądzie."
+  "status" "Status" "statusV" "W budowie"
+  "dom" "Domeny" "domV" "Powietrze · Morze · Ląd"
+  "hq" "Siedziba" "hqV" "Warszawa, Polska"
+  "time" "Czas lokalny"
+  "rights" "Wszelkie prawa zastrzeżone."
+  "desc" "Basilisk Systems — fizyczna AI dla autonomii w powietrzu, na morzu i na lądzie. Nasza nowa strona jest w budowie.") -}}
+{{- else if eq .Lang "fr" -}}
+{{- $c = merge $c (dict
+  "tag" "Site en construction"
+  "title" "Notre nouveau site" "accent" "arrive bientôt."
+  "lead" "Nous reconstruisons basilisk-systems.com. En attendant, Basilisk Systems continue de développer l’IA physique pour l’autonomie dans les airs, en mer et sur terre."
+  "status" "Statut" "statusV" "En construction"
+  "dom" "Domaines" "domV" "Air · Mer · Terre"
+  "hq" "Siège" "hqV" "Varsovie, Pologne"
+  "time" "Heure locale"
+  "rights" "Tous droits réservés."
+  "desc" "Basilisk Systems — l’IA physique pour l’autonomie dans les airs, en mer et sur terre. Notre nouveau site est en construction.") -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ .Lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{ index $c "desc" }}" />
+  <meta name="theme-color" content="#04080f" />
+  <meta property="og:title" content="Basilisk Systems — {{ index $c "tag" }}" />
+  <meta property="og:description" content="{{ index $c "desc" }}" />
+  <meta property="og:image" content="{{ "img/drone_night.jpg" | absURL }}" />
+  <title>Basilisk Systems — {{ index $c "tag" }}</title>
+  <link rel="icon" href="/img/logo_w.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#eef5ff; --muted:#8798b0; --bg:#04080f; --cyan:#3ddcff; --blue:#6a85ff; --violet:#a08cff; --success:#3dffc8; --amber:#ffb547; --line:rgba(255,255,255,.1);
+      --grad:linear-gradient(92deg,var(--cyan),var(--blue) 55%,var(--violet)); --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --display:"Inter Tight","Inter",system-ui,sans-serif; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { height:100%; }
+    body { min-height:100svh; background:var(--bg); color:var(--ink); font-family:"Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    a { color:inherit; text-decoration:none; }
+    .bg { position:fixed; inset:0; z-index:0; }
+    .bg div { position:absolute; inset:0; background:#071421 center/cover no-repeat; opacity:0; animation:fade 18s infinite; }
+    .bg div:nth-child(1) { background-image:url('/img/drone_night.jpg'); }
+    @media (max-width: 640px) { .bg { bottom:42%; } .bg div { background-position: 62% center; } }
+    .bg div:nth-child(2) { background-image:url('/img/boat_night.jpg'); animation-delay:6s; }
+    .bg div:nth-child(3) { background-image:url('/img/rover_night.jpg'); animation-delay:12s; }
+    @keyframes fade { 0% { opacity:0; transform:scale(1.06); } 6% { opacity:1; } 33% { opacity:1; } 40% { opacity:0; } 100% { opacity:0; transform:scale(1); } }
+    .shade { position:fixed; inset:0; z-index:1; background: linear-gradient(90deg, rgba(4,8,15,.94) 0%, rgba(4,8,15,.78) 45%, rgba(4,8,15,.35) 100%), linear-gradient(0deg, rgba(4,8,15,.9), transparent 45%); }
+    .grid { position:fixed; inset:0; z-index:1; opacity:.35; background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse at 30% 40%, #000, transparent 70%); }
+    .wrap { position:relative; z-index:2; min-height:100svh; width:min(1240px, calc(100% - 48px)); margin:0 auto; display:flex; flex-direction:column; padding:28px 0; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .brand i { width:44px; height:44px; border-radius:14px; background:url('/img/logo_w.png') center/80% auto no-repeat, rgba(255,255,255,.06); border:1px solid rgba(150,180,255,.2); }
+    .brand small { display:block; color:var(--muted); font:500 .6rem var(--mono); letter-spacing:.32em; }
+    .langs { display:flex; padding:3px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04); backdrop-filter:blur(12px); font:700 .72rem var(--mono); }
+    .langs a { padding:7px 10px; border-radius:999px; color:var(--muted); }
+    .langs a[aria-current] { background:rgba(255,255,255,.12); color:var(--ink); }
+    main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:56px 0; max-width:820px; }
+    .tag { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border-radius:999px; background:rgba(255,181,71,.1); border:1px solid rgba(255,181,71,.3); color:var(--amber); font:700 .72rem var(--mono); letter-spacing:.14em; text-transform:uppercase; margin-bottom:26px; }
+    .tag::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--amber); animation:ping 2s ease-out infinite; }
+    @keyframes ping { 0% { box-shadow:0 0 0 0 rgba(255,181,71,.7); } 80%,100% { box-shadow:0 0 0 10px transparent; } }
+    h1 { font-family:var(--display); font-size:clamp(2.8rem, 8vw, 7rem); line-height:.92; letter-spacing:-.05em; font-weight:800; margin-bottom:26px; }
+    h1 span { display:block; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size:clamp(1.02rem, 1.7vw, 1.2rem); line-height:1.7; color:rgba(238,245,255,.72); max-width:620px; margin-bottom:36px; }
+    .build { max-width:520px; height:4px; border-radius:4px; background:rgba(255,255,255,.1); overflow:hidden; margin-bottom:40px; }
+    .build::after { content:""; display:block; height:100%; width:40%; border-radius:4px; background:var(--grad); box-shadow:0 0 14px var(--cyan); animation:load 2.6s ease-in-out infinite; }
+    @keyframes load { 0% { transform:translateX(-100%); } 100% { transform:translateX(260%); } }
+    .info { align-self:flex-start; display:grid; grid-template-columns:repeat(4, auto); justify-content:start; gap:1px; border-radius:18px; overflow:hidden; background:var(--line); border:1px solid var(--line); backdrop-filter:blur(14px); }
+    .info div { padding:16px 20px; background:rgba(8,16,28,.72); }
+    .info span { display:block; font:700 .64rem var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    .info b { font:700 .86rem var(--mono); color:var(--cyan); white-space:nowrap; }
+    .info b.amber { color:var(--amber); }
+    footer { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:var(--muted); font:500 .74rem var(--mono); padding-top:20px; border-top:1px solid var(--line); }
+    @media (max-width: 860px) { .info { grid-template-columns:1fr 1fr; } }
+    @media (max-width: 640px) {
+      .wrap { width:calc(100% - 32px); padding:18px 0; }
+      .brand i { width:38px; height:38px; }
+      .shade { background: linear-gradient(0deg, #04080f 0%, #04080f 42%, rgba(4,8,15,.55) 62%, rgba(4,8,15,.1) 82%, rgba(4,8,15,.5) 100%); }
+      main { justify-content:flex-end; padding:40px 0 28px; }
+      .tag { font-size:.64rem; }
+      h1 { font-size:clamp(2.4rem, 11.5vw, 3.4rem); }
+      .info div { padding:13px 14px; }
+      .info b { font-size:.74rem; white-space:normal; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } .bg div:nth-child(1) { opacity:1; } .build::after { width:60%; } }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div></div><div></div><div></div></div>
+  <div class="shade" aria-hidden="true"></div><div class="grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/{{ .Lang }}/"><i aria-hidden="true"></i><span>Basilisk <small>Systems</small></span></a>
+      <nav class="langs" aria-label="Language"><a href="/en/" hreflang="en" {{ if eq .Lang "en" }}aria-current="page"{{ end }}>EN</a><a href="/pl/" hreflang="pl" {{ if eq .Lang "pl" }}aria-current="page"{{ end }}>PL</a><a href="/fr/" hreflang="fr" {{ if eq .Lang "fr" }}aria-current="page"{{ end }}>FR</a></nav>
+    </header>
+    <main>
+      <div class="tag">{{ index $c "tag" }}</div>
+      <h1>{{ index $c "title" }} <span>{{ index $c "accent" }}</span></h1>
+      <p class="lead">{{ index $c "lead" }}</p>
+      <div class="build" role="progressbar" aria-label="{{ index $c "statusV" }}"></div>
+      <div class="info">
+        <div><span>{{ index $c "status" }}</span><b class="amber">{{ index $c "statusV" }}</b></div>
+        <div><span>{{ index $c "dom" }}</span><b>{{ index $c "domV" }}</b></div>
+        <div><span>{{ index $c "hq" }}</span><b>{{ index $c "hqV" }}</b></div>
+        <div><span>{{ index $c "time" }}</span><b id="clock">--:--</b></div>
+      </div>
+    </main>
+    <footer><span>© {{ now.Format "2006" }} Basilisk Systems. {{ index $c "rights" }}</span><span>Physical AI · air · sea · land</span></footer>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('clock');
+      try {
+        var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZoneName: 'short' });
+        var t = function () { el.textContent = f.format(new Date()); }; t(); setInterval(t, 1000);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
