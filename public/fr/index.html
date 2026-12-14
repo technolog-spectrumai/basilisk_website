@@ -122,9 +122,10 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .scanline { position:absolute; left:0; right:0; height:120px; z-index:3; pointer-events:none; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--cyan) 10%, transparent), transparent); animation: scan 7s linear infinite; }
     @keyframes scan { from { top:-120px; } to { top:100%; } }
-    .hud-readout { position:absolute; right:clamp(16px, 2.4vw, 32px); top:110px; z-index:4; display:grid; gap:6px; padding:12px 14px; border-radius:14px; background: rgba(4,10,18,.5); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); color: rgba(255,255,255,.82); font-family: var(--mono); font-size:.68rem; letter-spacing:.06em; min-width:210px; }
+    .hud-readout { position:absolute; right:clamp(16px, 2.4vw, 32px); top:164px; z-index:4; display:grid; gap:6px; padding:12px 14px; border-radius:14px; background: rgba(4,10,18,.5); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); color: rgba(255,255,255,.82); font-family: var(--mono); font-size:.68rem; letter-spacing:.06em; min-width:210px; }
     .hud-readout div { display:flex; justify-content:space-between; gap:18px; }
-    .hud-readout span { color: rgba(255,255,255,.5); }
+    .hud-readout span { color: rgba(255,255,255,.5); text-transform: uppercase; }
+    .hud-readout b { text-align: right; }
     .hud-readout b { color: #3ddcff; }
     .hud-readout .ok { color: #3dffc8; }
     .hero-copy { position:relative; z-index:5; margin-top:clamp(-430px, -30vw, -200px); }
@@ -323,7 +324,7 @@
         <div class="hero-panes" aria-hidden="true">
           <div class="pane media-air"><span class="pane-label"><b>01</b>Air · UAS</span></div><div class="pane media-sea"><span class="pane-label"><b>02</b>Mer · USV</span></div><div class="pane media-land"><span class="pane-label"><b>03</b>Terre · UGV</span></div>
           <div class="hud-grid"></div><div class="target"><i></i></div><div class="scanline"></div>
-          <div class="hud-readout"><div><span>LINK</span><b class="ok">● SECURE</b></div><div><span>ASSETS</span><b>UAS·USV·UGV</b></div><div><span>T+</span><b id="hudClock">01:08:47</b></div><div><span>HDG</span><b id="hudHdg">274°</b></div></div>
+          <div class="hud-readout"><div><span>Domaines</span><b>Air · Mer · Terre</b></div><div><span>Contrôle</span><b class="ok">Humain aux commandes</b></div><div><span>Siège</span><b>Varsovie, Pologne</b></div><div><span>Heure locale</span><b id="hudClock">--:--</b></div></div>
         </div>
         <div class="container hero-copy">
           <div class="eyebrow">IA physique · autonomie · air · mer · terre</div>
@@ -482,12 +483,12 @@
         el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }));
 
-      const t0 = Date.now(), clock = document.getElementById('hudClock'), hdg = document.getElementById('hudHdg');
-      setInterval(() => {
-        const s = Math.floor((Date.now() - t0) / 1000) + 4127;
-        clock.textContent = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
-        hdg.textContent = String(Math.round(274 + 6 * Math.sin(Date.now() / 3000))).padStart(3, '0') + '°';
-      }, 1000);
+      const clock = document.getElementById('hudClock');
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZoneName: 'short' });
+        const tick = () => { clock.textContent = fmt.format(new Date()); };
+        tick(); setInterval(tick, 1000);
+      } catch (e) {}
 
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
