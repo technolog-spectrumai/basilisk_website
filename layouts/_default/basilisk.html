@@ -522,10 +522,19 @@
     @media (max-width: 640px) {
       .container { width: calc(100% - 28px); }
       .actions .langs { display:none; }
-      .hero-panes { height:68vh; }
-      .hero-copy { margin-top:-34vh; }
-      .target { width:180px; height:180px; }
-      .pane-label { font-size:0; gap:0; padding:4px; top:96px; }
+      .hero-panes { height:62vh; min-height:420px; }
+      .hero-panes .pane { position:absolute; inset:0; opacity:0; animation: heroFade 15s infinite; }
+      .hero-panes .pane:nth-child(1) { animation-delay: 0s; }
+      .hero-panes .pane:nth-child(2) { animation-delay: 5s; }
+      .hero-panes .pane:nth-child(3) { animation-delay: 10s; }
+      .hero-panes:hover .pane, .hero-panes .pane:hover { flex:none; filter:none; }
+      .pane-label, .hero-panes .target, .hero-panes .scanline { display:none; }
+      .hero-copy { margin-top:-24vh; }
+      .hero .eyebrow { font-size:.6rem; letter-spacing:.06em; padding:6px 10px; gap:8px; margin-bottom:16px; }
+      .hero h1 { font-size:clamp(2.4rem, 11.2vw, 3.3rem); line-height:.94; letter-spacing:-.045em; margin-bottom:20px; }
+      .hero .lead { font-size:1rem; line-height:1.6; }
+      .hero-row { gap:20px; margin-bottom:24px; }
+      .hero-actions .btn { flex:1 1 auto; }
       .metrics, .app-grid, .team-stats, .nums, .features, .founder-grid { grid-template-columns:1fr; }
       .num + .num { padding-left:0; border-left:0; border-top:1px solid var(--line); }
       .num { padding-bottom:22px; }
@@ -538,7 +547,9 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
       .reveal { opacity:1; transform:none; filter:none; }
+      .hero-panes .pane:nth-child(1) { opacity:1; }
     }
+    @keyframes heroFade { 0% { opacity:0; } 7% { opacity:1; } 33% { opacity:1; } 40% { opacity:0; } 100% { opacity:0; } }
   </style>
 </head>
 <body>
