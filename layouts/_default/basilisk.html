@@ -80,7 +80,6 @@
   "foundersTitle" "The people behind Basilisk."
   "founderRole" "Co-founder"
   "countryPL" "Poland" "countryUK" "United Kingdom"
-  "email" "jan@basilisk-systems.com"
 -}}
 {{- if $isPL -}}
   {{- $copy = merge $copy (dict
@@ -539,12 +538,11 @@
             <svg class="sun" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             <svg class="moon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg>
           </button>
-          <a class="btn btn-primary" href="#contact">{{ index $copy "nav6" }}</a>
           <button class="menu-button" id="menuToggle" type="button" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </div>
       <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
-        <a href="#domains">{{ index $copy "nav1" }}</a><a href="#capabilities">{{ index $copy "nav2" }}</a><a href="#platform">{{ index $copy "nav3" }}</a><a href="#operations">{{ index $copy "nav4" }}</a><a href="#mission">{{ index $copy "nav5" }}</a><a href="#contact">{{ index $copy "nav6" }}</a>
+        <a href="#domains">{{ index $copy "nav1" }}</a><a href="#capabilities">{{ index $copy "nav2" }}</a><a href="#platform">{{ index $copy "nav3" }}</a><a href="#operations">{{ index $copy "nav4" }}</a><a href="#mission">{{ index $copy "nav5" }}</a>
       </nav>
     </header>
     <main id="top">
@@ -654,9 +652,6 @@
             {{- end }}
           </div>
         </div>
-      </section>
-      <section id="contact" class="cta">
-        <div class="container"><div class="cta-box"><h2>{{ index $copy "ctaTitle" }}</h2><p>{{ index $copy "ctaLead" }}</p><a class="btn btn-primary" href="mailto:{{ index $copy "email" }}">{{ index $copy "email" }}</a></div></div>
       </section>
     </main>
     <footer><div class="container footer-inner"><div>© {{ now.Format "2006" }} Basilisk Systems. {{ index $copy "rights" }}</div><div>{{ index $copy "footerTag" }}</div></div></footer>
