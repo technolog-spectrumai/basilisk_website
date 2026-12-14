@@ -487,7 +487,7 @@
     .founders { padding:110px 0 120px; }
     .founders .section-head { margin-bottom:30px; }
     .founders .section-head h2 { font-size:clamp(2rem,4vw,3.4rem); }
-    .founder-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+    .founder-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
     .founder { display:flex; align-items:center; gap:16px; padding:18px; border-radius:22px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-soft); backdrop-filter: blur(16px); }
     .founder-avatar { flex:0 0 52px; width:52px; height:52px; border-radius:16px; display:grid; place-items:center; background:var(--grad); color:white; font-family: var(--display); font-weight:800; font-size:1.2rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
     .founder h3 { font-size:1.08rem; margin-bottom:2px; }
@@ -511,7 +511,7 @@
       .mobile-panel { position:absolute; left:24px; right:24px; top:76px; padding:14px; border-radius:22px; background:var(--surface-strong); border:1px solid var(--line); box-shadow:var(--shadow); }
       .mobile-panel.open { display:grid; gap:4px; }
       .mobile-panel a { padding:12px 14px; border-radius:12px; font-weight:600; }
-      .app-grid { grid-template-columns:repeat(2,1fr); } .founder-grid { grid-template-columns:repeat(3,1fr); }
+      .app-grid { grid-template-columns:repeat(2,1fr); } .founder-grid { grid-template-columns:repeat(2,1fr); }
     }
     @media (max-width: 920px) {
       .split, .cards, .show-row, .hero-row, .footer-top { grid-template-columns:1fr; gap:22px; }
@@ -695,7 +695,7 @@
         <div class="container">
           <div class="section-head"><div class="idx"><b>04</b> {{ index $copy "foundersEyebrow" }}</div><h2>{{ index $copy "foundersTitle" }}</h2></div>
           <div class="founder-grid">
-            {{- range (slice (dict "n" "Jan" "c" "PL") (dict "n" "Peter" "c" "UK") (dict "n" "Michał" "c" "PL") (dict "n" "Iwona" "c" "PL") (dict "n" "Patryk" "c" "PL")) }}
+            {{- range (slice (dict "n" "Jan" "c" "PL") (dict "n" "Peter" "c" "UK") (dict "n" "Michał" "c" "PL") (dict "n" "Iwona" "c" "PL")) }}
             <article class="founder spot"><div class="founder-avatar" aria-hidden="true">{{ substr .n 0 1 }}</div><div><h3>{{ .n }}</h3><span>{{ index $copy "founderRole" }}</span><span><b>{{ .c }}</b> · {{ index $copy (printf "country%s" .c) }}</span></div></article>
             {{- end }}
           </div>
